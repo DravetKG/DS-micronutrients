@@ -1,0 +1,33 @@
+Micronutrient	ChemicalName	ChemicalID	CasRN	GeneSymbol	GeneID	Organism	OrganismID	Interaction	InteractionActions	PubMedIDs
+Keto diet	3-Hydroxybutyric Acid	D020155		ATG5	9474	Homo sapiens	9606	ATG5 protein results in increased abundance of 3-Hydroxybutyric Acid	increases^abundance	25943029
+Keto diet	3-Hydroxybutyric Acid	D020155		BECN1	8678	Homo sapiens	9606	BECN1 protein results in increased abundance of 3-Hydroxybutyric Acid	increases^abundance	25943029
+Keto diet	3-Hydroxybutyric Acid	D020155		CASP3	836	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [Rotenone results in increased activity of CASP3 protein]	decreases^reaction|increases^activity	16917840
+Keto diet	3-Hydroxybutyric Acid	D020155		CASP9	842	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [Rotenone results in increased activity of CASP9 protein]	decreases^reaction|increases^activity	16917840
+Keto diet	3-Hydroxybutyric Acid	D020155		ERCC6	2074	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in decreased abundance of Acetyl Coenzyme A]	decreases^abundance|decreases^reaction	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		ERCC6	2074	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in decreased expression of SIRT1 protein]	decreases^expression|decreases^reaction	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		ERCC6	2074	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in decreased expression of UCP2 protein]	decreases^expression|decreases^reaction	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		ERCC6	2074	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in increased abundance of Superoxides]	decreases^reaction|increases^abundance	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		ERCC6	2074	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in increased acetylation of TP53 protein]	decreases^reaction|increases^acetylation	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		ERCC6	2074	Homo sapiens	9606	6-chloro-2,3,4,9-tetrahydro-1H-carbazole-1-carboxamide inhibits the reaction [3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in increased abundance of Superoxides]]	decreases^reaction|increases^abundance	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		HCAR2	338442	Homo sapiens	9606	3-Hydroxybutyric Acid binds to and results in increased activity of HCAR2 protein	affects^binding|increases^activity	15929991
+Keto diet	3-Hydroxybutyric Acid	D020155		HCAR2	338442	Homo sapiens	9606	3-Hydroxybutyric Acid results in increased activity of HCAR2 protein	increases^activity	19223991
+Keto diet	3-Hydroxybutyric Acid	D020155		HCAR2	338442	Homo sapiens	9606	[3-Hydroxybutyric Acid results in increased activity of HCAR2 protein] inhibits the reaction [Colforsin results in increased abundance of Cyclic AMP]	decreases^reaction|increases^abundance|increases^activity	19223991
+Keto diet	3-Hydroxybutyric Acid	D020155		HMGCS2	3158	Homo sapiens	9606	HMGCS2 protein results in increased secretion of 3-Hydroxybutyric Acid	increases^secretion	27816970
+Keto diet	3-Hydroxybutyric Acid	D020155		PPARA	5465	Homo sapiens	9606	[Bezafibrate binds to and results in increased activity of PPARA protein] which results in increased abundance of 3-Hydroxybutyric Acid	affects^binding|increases^abundance|increases^activity	20404010
+Keto diet	3-Hydroxybutyric Acid	D020155		SIRT1	23411	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in decreased expression of SIRT1 protein]	decreases^expression|decreases^reaction	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		SLC13A5	284111	Homo sapiens	9606	SLC13A5 protein results in decreased abundance of 3-Hydroxybutyric Acid	decreases^abundance	32634519
+Keto diet	3-Hydroxybutyric Acid	D020155		SNCA	6622	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [SNCA protein results in increased susceptibility to Rotenone]	decreases^reaction|increases^response to substance	16239214
+Keto diet	3-Hydroxybutyric Acid	D020155		SNCA	6622	Homo sapiens	9606	3-Hydroxybutyric Acid promotes the reaction [ursodoxicoltaurine inhibits the reaction [SNCA protein results in increased susceptibility to Rotenone]]	decreases^reaction|increases^reaction|increases^response to substance	16239214
+Keto diet	3-Hydroxybutyric Acid	D020155		TP53	7157	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in increased acetylation of TP53 protein]	decreases^reaction|increases^acetylation	25440059
+Keto diet	3-Hydroxybutyric Acid	D020155		UCP2	7351	Homo sapiens	9606	3-Hydroxybutyric Acid inhibits the reaction [ERCC6 gene mutant form results in decreased expression of UCP2 protein]	decreases^expression|decreases^reaction	25440059
+Keto diet	acetoacetic acid	C016635	541-50-4	CCL2	6347	Homo sapiens	9606	acetoacetic acid results in increased secretion of CCL2 protein	increases^secretion	17665966
+Keto diet	acetoacetic acid	C016635	541-50-4	CXCL8	3576	Homo sapiens	9606	acetoacetic acid results in increased secretion of CXCL8 protein	increases^secretion	17665966
+Keto diet	acetoacetic acid	C016635	541-50-4	IL6	3569	Homo sapiens	9606	acetoacetic acid results in increased secretion of IL6 protein	increases^secretion	17665966
+Keto diet	acetoacetic acid	C016635	541-50-4	SLC13A5	284111	Homo sapiens	9606	SLC13A5 protein results in decreased abundance of acetoacetic acid	decreases^abundance	32634519
+Keto diet	Acetone	D000096	67-64-1	CAT	847	Homo sapiens	9606	Acetone results in decreased activity of CAT protein	decreases^activity	16169704
+Keto diet	Acetone	D000096	67-64-1	CCND1	595	Homo sapiens	9606	Acetone results in increased expression of CCND1 mRNA	increases^expression	12720008
+Keto diet	Acetone	D000096	67-64-1	CYP2C9	1559	Homo sapiens	9606	Acetone promotes the reaction [CYP2C9 protein results in increased hydroxylation of Tolbutamide]	increases^hydroxylation|increases^reaction	10611138
+Keto diet	Acetone	D000096	67-64-1	CYP2E1	1571	Homo sapiens	9606	CYP2E1 protein results in increased metabolism of Acetone	increases^metabolic processing	15576447
+Keto diet	Acetone	D000096	67-64-1	FGFR2	2263	Homo sapiens	9606	Acetone results in increased expression of FGFR2 mRNA	increases^expression	12720008
+Keto diet	Acetone	D000096	67-64-1	FN1	2335	Homo sapiens	9606	Acetone results in increased expression of FN1 mRNA	increases^expression	33064461
+Keto diet	Acetone	D000096	67-64-1	ITGA5	3678	Homo sapiens	9606	Acetone results in increased expression of ITGA5 mRNA	increases^expression	12720008

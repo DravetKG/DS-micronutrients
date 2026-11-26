@@ -12,12 +12,12 @@ import pandas as pd
 import scipy.sparse as sp
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "input" / "pcnet2.2"
 WORK = ROOT / "work" / "pcnet2.2"
+
 
 def load_nodes(path=None):
     """``DataFrame(entrez, symbol)`` for every PCNet 2.2 node."""
-    path = path or DATA / "pcnet22_nodes.json"
+    path = path or WORK / "pcnet22_nodes.json"
     raw = json.load(open(path))
     df = pd.DataFrame([{"cx_id": n["@id"], "symbol": n["n"],
                         "entrez": int(str(n["r"]).split(":")[1])} for n in raw])
@@ -29,7 +29,7 @@ def load_nodes(path=None):
 
 def load_edges(path=None):
     """``(src, tgt)`` arrays of raw CX edge endpoints, as Entrez IDs."""
-    path = path or DATA / "pcnet22_edges.json"
+    path = path or WORK / "pcnet22_edges.json"
     raw = json.load(open(path))
     src = np.fromiter((e["s"] for e in raw), dtype=np.int64, count=len(raw))
     tgt = np.fromiter((e["t"] for e in raw), dtype=np.int64, count=len(raw))

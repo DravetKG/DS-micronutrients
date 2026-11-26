@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Make docs/micronutrient_coloc_pipeline_diagram.svg.
 
-Follows dravet_cakut_micronutrients_netcoloc.ipynb, Part A to Part E. The
-layout is computed rather than hand placed.
+Follows interventions_keto_wp_2_netcoloc.ipynb and
+interventions_keto_ctd_2_netcoloc.ipynb, Part A to Part E. The two analyses
+differ only in the keto diet set.
 """
 import html
 from pathlib import Path
@@ -11,28 +12,32 @@ OUT = (Path(__file__).resolve().parents[2] / "docs"
        / "micronutrient_coloc_pipeline_diagram.svg")
 
 FONT = "Helvetica Neue, Helvetica, Arial, sans-serif"
-FS = 12          # body text
-FS_SMALL = 9.5   # captions and section labels
-LH = 15          # body line height
-CHARW = 6.05     # mean advance width at FS, for wrapping
-CHARW_SMALL = 4.9
+FS = 15          # body text
+FS_SMALL = 12.5  # captions and section labels
+LH = 19          # body line height
+CHARW = 7.6     # mean advance width at FS, for wrapping
+CHARW_SMALL = 6.5
 
 INK = "#12171d"      # box outlines and body text
 ACCENT = "#b3400c"   # colocalization, tissue filter, knowledge graph
-MUTED = "#79828c"    # captions
-RULE = "#d7dbe0"     # section rules
+MUTED = "#4a525b"    # captions
+RULE = "#b9bfc6"     # section rules
 
-HAIR = 1.0
+# Input colours, the same as in docs/study_overview.svg: (fill, stroke).
+DISEASE_COL = ("#f9dce5", "#b5476b")
+DIET_COL = ("#fdf2c7", "#b08a12")
+
+HAIR = 1.2
 ACCENT_W = 1.6
 
 W = 1000
 MARGIN = 46
 PAD_X = 14          # text inset inside a box
 BOX_PAD_Y = 11      # text inset above and below
-CAP_GAP = 13        # baseline of the first caption under a box
-CAP_LH = 12.5
-ROW_GAP = 34        # clear space between one row and the next
-SECTION_GAP = 26    # extra space above a section label
+CAP_GAP = 17        # baseline of the first caption under a box
+CAP_LH = 16
+ROW_GAP = 24        # clear space between one row and the next
+SECTION_GAP = 10    # extra space above a section label
 
 # Three columns: the side columns carry the inputs and outputs, the centre the main chain.
 CENTRE_W = 440
@@ -67,16 +72,19 @@ class Node:
     """One box, its wrapped text and its captions. `y` is set by the layout."""
 
     def __init__(self, key, cx, w, text, captions=(), accent=False,
-                 section=None, output=False):
+                 section=None, output=False, colour=None):
         self.key = key
         self.cx = cx
         self.w = w
-        self.lines = wrap(text, w)
+        # Output boxes hold file names, set at the caption size.
+        self.fs, self.lh = (FS_SMALL, CAP_LH) if output else (FS, LH)
+        self.lines = wrap(text, w, CHARW_SMALL if output else CHARW)
         self.captions = list(captions)
         self.accent = accent
         self.section = section
         self.output = output
-        self.h = len(self.lines) * LH + 2 * BOX_PAD_Y
+        self.colour = colour
+        self.h = len(self.lines) * self.lh + 2 * BOX_PAD_Y + (LH - self.lh)
         self.y = 0.0
 
     @property
@@ -112,14 +120,16 @@ class Node:
 ROWS = [
     ("Part A - seed sets", [
         Node("disease", LX, SIDE_W,
-             "2 disease sets: Dravet (Orphanet), CAKUT (Ozan et al. 2021)"),
-        Node("micronutrient", CX, CENTRE_W,
-             "10 micronutrient sets: CTD genes and pathway genes",
-             ["results/ctd/ctd_micronutrient_sets.xlsx",
-              "input/micronutrients/micronutrients_pathways.xlsx"]),
-        Node("filesets", RX, SIDE_W,
-             "1 dietary set: keto diet pathway genes",
-             ["input/keto_diet/keto_diet_pathways.xlsx"]),
+             "2 disease sets: Dravet (Orphanet), CAKUT (Ozan et al. 2021)",
+             colour=DISEASE_COL),
+        Node("diet", RX, SIDE_W,
+             "11 dietary interventions: 10 micronutrients and the keto diet",
+             ["micronutrients: CTD genes and pathway genes",
+              "results/interventions_keto_{analysis}/ctd/",
+              "input/micronutrients/micronutrients_pathways.xlsx",
+              "keto wp: R-HSA-74182 + WP5639",
+              "keto ctd: R-HSA-74182 + CTD ketone bodies"],
+             colour=DIET_COL),
     ]),
     (None, [
         Node("sets", CX, CENTRE_W,
@@ -138,8 +148,8 @@ ROWS = [
         Node("tissue", CX, CENTRE_W,
              "Tissue filter (HPA nTPM > 1) on the interactome and the seeds: "
              "brain for Dravet, kidney for CAKUT",
-             ["input/hpa/rna_brain_region_hpa.tsv",
-              "input/hpa/rna_tissue_consensus.tsv"],
+             ["work/hpa/rna_brain_region_hpa.tsv",
+              "work/hpa/rna_tissue_consensus.tsv"],
              accent=True),
     ]),
     (None, [
@@ -150,8 +160,8 @@ ROWS = [
     ]),
     ("Part C - colocalized genes", [
         Node("coloc", CX, CENTRE_W,
-             "Colocalization of Dravet-micronutrients and "
-             "CAKUT-micronutrients",
+             "Colocalization of each disease with each dietary "
+             "intervention",
              ["scripts/run_one_pair.py", "one interpreter per pair, cached",
               "tables/gene_matrix_{disease}.tsv"],
              accent=True),
@@ -172,7 +182,7 @@ ROWS = [
     ("Part E - the knowledge graph of each disease", [
         Node("kg", CX, CENTRE_W,
              "Colocalized module genes of the significant pairs and their "
-             "top 5 terms per micronutrient as one graph of micronutrient, "
+             "top 5 terms per intervention as one graph of intervention, "
              "gene and pathway nodes",
              ["scripts/dravet_coloc_kg.py"],
              accent=True),
@@ -180,7 +190,7 @@ ROWS = [
     ]),
     (None, [
         Node("shared", CX, CENTRE_W,
-             "Genes that the most micronutrient sets reach",
+             "Genes that the most intervention sets reach",
              ["tables/{disease}_shared_genes.tsv"]),
         Node("sharedfig", RX, SIDE_W, "fig_{disease}_kg_shared_genes",
              output=True),
@@ -188,7 +198,7 @@ ROWS = [
     (None, [
         Node("export", CX, CENTRE_W,
              "Export of the full graph and of the core, the genes reached by "
-             "at least 2 micronutrients",
+             "at least 2 interventions",
              ["{disease}_coloc_kg.graphml",
               "{disease}_coloc_kg_core.graphml"],
              accent=True),
@@ -198,12 +208,12 @@ ROWS = [
 # Resolve the vertical position of every row.
 N = {}
 sections = []
-y = 96
+y = 112
 for title, row in ROWS:
     if title:
         y += SECTION_GAP
         sections.append((title, y))
-        y += 16
+        y += 20
     for node in row:
         node.y = y
         N[node.key] = node
@@ -219,14 +229,18 @@ def add(s):
 
 def draw_box(n):
     stroke = ACCENT if n.accent else (MUTED if n.output else INK)
+    fill = "#ffffff"
+    if n.colour:
+        fill, stroke = n.colour
     dash = ' stroke-dasharray="4 3"' if n.output else ""
     add(f'<rect x="{n.left:.1f}" y="{n.top:.1f}" width="{n.w}" '
-        f'height="{n.h:.1f}" rx="3.5" fill="#ffffff" stroke="{stroke}" '
+        f'height="{n.h:.1f}" rx="3.5" fill="{fill}" stroke="{stroke}" '
         f'stroke-width="{ACCENT_W if n.accent else HAIR}"{dash}/>')
     y0 = n.top + BOX_PAD_Y + LH - 4
+    text_col = INK if n.colour else stroke
     for i, line in enumerate(n.lines):
-        add(f'<text x="{n.cx:.1f}" y="{y0 + i * LH:.1f}" text-anchor="middle" '
-            f'font-size="{FS}" fill="{stroke}">{esc(line)}</text>')
+        add(f'<text x="{n.cx:.1f}" y="{y0 + i * n.lh:.1f}" text-anchor="middle" '
+            f'font-size="{n.fs}" fill="{text_col}">{esc(line)}</text>')
     cap_x, anchor = n.cx, "middle"
     if n.captions:
         if n.right > W - MARGIN - 60:
@@ -292,21 +306,23 @@ add('<defs><marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" '
     '</marker></defs>')
 add(f'<rect x="0" y="0" width="{W}" height="{H:.0f}" fill="#ffffff"/>')
 
-add(f'<text x="{CX}" y="46" text-anchor="middle" font-size="16" '
+add(f'<text x="{CX}" y="46" text-anchor="middle" font-size="20" '
     f'font-weight="700" fill="{INK}">Dravet and CAKUT against the '
-    f'micronutrient gene sets</text>')
-add(f'<text x="{CX}" y="66" text-anchor="middle" font-size="{FS_SMALL + 0.5}" '
+    f'intervention gene sets</text>')
+add(f'<text x="{CX}" y="70" text-anchor="middle" font-size="{FS_SMALL}" '
     f'fill="{MUTED}">netcoloc on PCNet 2.2  ·  '
-    f'dravet_cakut_micronutrients_netcoloc.ipynb  ·  '
+    f'interventions_keto_{{wp,ctd}}_2_netcoloc.ipynb  ·  '
     f'figures as PNG and PDF</text>')
+add(f'<text x="{CX}" y="88" text-anchor="middle" font-size="{FS_SMALL}" '
+    f'fill="{MUTED}">outputs in results/interventions_keto_{{analysis}}/coloc/, '
+    f'{{analysis}} = wp or ctd</text>')
 
 for title, y in sections:
     section(title, y)
 
-# The three seed families meet at the pair grid.
+# The disease sets and the intervention sets meet at the pair grid.
 elbow_down(N["disease"], N["sets"])
-down(N["micronutrient"], N["sets"])
-elbow_down(N["filesets"], N["sets"])
+elbow_down(N["diet"], N["sets"])
 
 down(N["sets"], N["qc"])
 side_out(N["qc"], N["seedfig"])
@@ -333,10 +349,10 @@ for _, row in ROWS:
 
 # Accent key.
 key_y = H - 20
-add(f'<rect x="{W - MARGIN - 250:.1f}" y="{key_y - 8:.1f}" width="14" '
-    f'height="9.5" rx="2" fill="none" stroke="{ACCENT}" '
+add(f'<rect x="{W - MARGIN - 340:.1f}" y="{key_y - 10:.1f}" width="16" '
+    f'height="11" rx="2" fill="none" stroke="{ACCENT}" '
     f'stroke-width="{ACCENT_W}"/>')
-add(f'<text x="{W - MARGIN - 230:.1f}" y="{key_y:.1f}" '
+add(f'<text x="{W - MARGIN - 320:.1f}" y="{key_y:.1f}" '
     f'font-size="{FS_SMALL}" fill="{MUTED}">colocalization, tissue filter '
     f'and knowledge graph</text>')
 

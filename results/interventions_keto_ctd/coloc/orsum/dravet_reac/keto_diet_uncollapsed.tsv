@@ -1,0 +1,7 @@
+native	name	p_value	term_size	intersection_size
+REAC:R-HSA-373752	Netrin-1 signaling	0.00012859835775378873	43	6
+REAC:R-HSA-418594	G alpha (i) signalling events	0.001931853092799745	279	10
+REAC:R-HSA-418886	Netrin mediated repulsion signals	0.001931853092799745	8	3
+REAC:R-HSA-5662702	Melanin biosynthesis	0.02214703183587032	4	2
+REAC:R-HSA-112310	Neurotransmitter release cycle	0.022957542582125026	50	4
+REAC:R-HSA-422475	Axon guidance	0.043822767970937544	527	11

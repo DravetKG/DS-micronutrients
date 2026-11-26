@@ -89,7 +89,8 @@ def panel_before_after(axes, counts_by_set, chosen, order, min_size, max_size):
 
 
 def make_figure(counts_by_set, chosen, output_path=None, order=None,
-                min_size=5, max_size=200, max_threshold=None):
+                min_size=5, max_size=200, max_threshold=None,
+                title="CTD micronutrient gene sets"):
     """Draw the two panels and write the figure.
 
     ``counts_by_set`` holds the reference counts of the genes of each set and
@@ -117,7 +118,7 @@ def make_figure(counts_by_set, chosen, output_path=None, order=None,
     figure.legend(handles=handles, loc="lower center", ncol=5, frameon=False,
                   fontsize=8, labelcolor=INK_MUTED, bbox_to_anchor=(0.5, -0.005))
 
-    figure.suptitle("CTD micronutrient gene sets, reference filter",
+    figure.suptitle(f"{title}, reference filter",
                     fontsize=11.5, color=INK, x=0.02, ha="left", y=0.98)
     if output_path:
         for path in (Path(output_path), Path(output_path).with_suffix(".pdf")):

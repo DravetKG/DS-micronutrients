@@ -6,7 +6,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAIN_GENES_TXT = ROOT / "work" / "brain_genes.txt"
-HPA_BRAIN_TSV = ROOT / "input" / "hpa" / "rna_brain_region_hpa.tsv"
+HPA_BRAIN_TSV = ROOT / "work" / "hpa" / "rna_brain_region_hpa.tsv"
 NTPM_THRESHOLD = 1
 
 

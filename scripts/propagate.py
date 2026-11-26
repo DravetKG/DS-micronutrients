@@ -68,8 +68,7 @@ def heats_matrix(A, network, verbose=True):
 
 def degree_matched_reference(H, nodes, degrees, seeds, num_reps=1000, alpha=0.5,
                              minimum_bin_size=10, random_seed=1):
-    """
-    """
+    """Degree-matched NPS z, with the mean and SD of the log random heats."""
     from netcoloc.netprop_zscore import calculate_heat_zscores
 
     z, _, random_heats = calculate_heat_zscores(

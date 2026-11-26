@@ -22,7 +22,7 @@ out = cache / f"{disease}_{nutrient}.pkl"
 if out.exists():
     print("cached", out.name); sys.exit(0)
 
-geneset_coloc.set_pair(f"{out_dir.name}/{cache.name}/{disease}_{nutrient}")
+geneset_coloc.set_pair(cache / f"{disease}_{nutrient}")
 res = geneset_coloc.main_geneset_pair(disease, nutrient, verbose=False)
 tsv = out_dir / "tables" / f"genes_{disease}_{nutrient}.tsv"
 tsv.parent.mkdir(parents=True, exist_ok=True)

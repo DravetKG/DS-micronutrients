@@ -17,18 +17,29 @@ for rare disease understanding, treatment and diagnosis.
 
 ## Notebooks
 
-Run the notebooks in this order, from the `notebooks/` folder.
+The keto diet set is made in two ways, so there are two separate analyses.
 
-1. `ctd_micronutrients.ipynb` queries the CTD batch query service for ten
-   micronutrients and writes `results/ctd/ctd_micronutrient_sets.xlsx`.
-2. `dravet_cakut_micronutrients_netcoloc.ipynb` builds the seed sets, runs
+Analysis 1, keto diet set from Reactome R-HSA-74182 and WikiPathways WP5639
+(ketogenic diet in epileptogenesis), results in `results/interventions_keto_wp/`:
+
+1. `interventions_keto_wp_1_ctd.ipynb` queries the CTD batch query service for
+   ten micronutrients and writes `ctd/ctd_micronutrient_sets.xlsx`.
+2. `interventions_keto_wp_2_netcoloc.ipynb` builds the seed sets, runs
    network colocalization of Dravet and CAKUT against each set on PCNet 2.2
    cut to the expressed genes of each disease tissue (brain for Dravet,
-   kidney for CAKUT; HPA nTPM > 1), and writes `results/micronutrient_coloc/`.
+   kidney for CAKUT; HPA nTPM > 1), and writes `coloc/`.
 
-Each figure is saved as PNG and PDF.
+Analysis 2, keto diet set from Reactome R-HSA-74182 and the CTD ketone body
+genes, results in `results/interventions_keto_ctd/`:
 
-![Pipeline of dravet_cakut_micronutrients_netcoloc.ipynb](docs/micronutrient_coloc_pipeline_diagram.svg)
+1. `interventions_keto_ctd_1_ctd.ipynb` makes the CTD ketone body set, adds
+   the ten micronutrient sets of analysis 1, and writes
+   `ctd/ctd_intervention_sets.xlsx` and the CTD figures.
+2. `interventions_keto_ctd_2_netcoloc.ipynb` runs the colocalization of
+   analysis 1 with this keto diet set and writes `coloc/`.
+
+`keto_comparison.ipynb` compares the two keto diet sets and their results, and
+writes `results/keto_comparison/`. Run it after both analyses.
 
 ## Environment
 
@@ -47,6 +58,17 @@ orsum is not on PyPI. Install it from bioconda and put `orsum.py` on the
 ```bash
 conda install -c bioconda orsum=1.8.0
 ```
+
+## Input data
+
+`input/` holds the curated gene set and pathway selections. 
+The public data sets are too large for the repository. Download them into `work/` before the
+notebooks run:
+
+```bash
+python scripts/download_inputs.py
+```
+
 
 ### 👉 How to get involved
 

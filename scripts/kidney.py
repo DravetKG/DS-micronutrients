@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from brain import NTPM_THRESHOLD
+from kg_ppi import NTPM_THRESHOLD
 
-DATA = Path(__file__).resolve().parent.parent / "input"
-HPA_TISSUE_TSV = DATA / "hpa" / "rna_tissue_consensus.tsv"
+WORK = Path(__file__).resolve().parent.parent / "work"
+HPA_TISSUE_TSV = WORK / "hpa" / "rna_tissue_consensus.tsv"
 
 
 @lru_cache(maxsize=None)

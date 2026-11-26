@@ -71,7 +71,7 @@ SYMBOL_SETS = {"dravet": ("Dravet", DRAVET_SYMBOLS)}
 FILE_SYMBOL_SETS = {
     "cakut": ("CAKUT", cakut_symbols),
     **{k: (ctd_seeds.LABELS[k],
-           (lambda k: lambda: ctd_seeds.genes_for(k, brain_only=False)[0])(k))
+           (lambda k: lambda: ctd_seeds.genes_for(k)[0])(k))
        for k in ctd_seeds.KEYS},
 }
 
@@ -91,7 +91,7 @@ def set_network(name):
 
 
 def set_pair(tag):
-    """Point the output directories at one pair, ``results/{tag}``."""
+    """Point the output directories at one pair, ``results/{tag}``. An absolute ``tag`` is used as it is."""
     global RESULTS, TABLES
     RESULTS = ROOT / "results" / tag
     TABLES = RESULTS / "tables"

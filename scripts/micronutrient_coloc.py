@@ -20,7 +20,7 @@ DISEASES = ["dravet", "cakut"]
 MICRONUTRIENTS = list(ctd_seeds.KEYS)
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "micronutrient_coloc"
+OUT = ctd_seeds.ANALYSIS / "coloc"
 CACHE = OUT / "pairs"
 (OUT / "tables").mkdir(parents=True, exist_ok=True)
 (OUT / "figures").mkdir(parents=True, exist_ok=True)
@@ -57,7 +57,7 @@ def pair_stats_table(results, out_tsv=None):
     rows = []
     for (disease, micronutrient), res in results.items():
         stats = res["stats"].iloc[0]
-        _, threshold = ctd_seeds.genes_for(micronutrient, brain_only=False)
+        _, threshold = ctd_seeds.genes_for(micronutrient)
         rows.append({
             "disease": geneset_coloc.LABELS[disease],
             "micronutrient": geneset_coloc.LABELS[micronutrient],

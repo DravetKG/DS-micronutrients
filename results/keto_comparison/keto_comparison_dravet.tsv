@@ -1,0 +1,8 @@
+	Reactome + WikiPathways (keto in epileptogenesis)	Reactome + CTD (ketone bodies)
+z (mean z), q	28.2, < 0.001	27.0, < 0.001
+Rank among all sets	8 of 11	8 of 11
+Keto seeds on network	37	31
+Dravet seeds in module	3	0
+Enriched terms (GO:BP, GO:CC, REAC)	646	89
+Top 5 enriched GO:BP terms	potassium ion transmembrane transport; potassium ion transport; monoatomic ion transmembrane transport; regulation of membrane potential; monoatomic cation transmembrane transport	nervous system development; anatomical structure development; system development; developmental process; multicellular organism development
+Top 5 enriched Reactome pathways	Neuronal System; Potassium Channels; Voltage gated Potassium channels; Transmission across Chemical Synapses; Cardiac conduction	Netrin-1 signaling; G alpha (i) signalling events; Netrin mediated repulsion signals; Melanin biosynthesis; Neurotransmitter release cycle

@@ -3,8 +3,7 @@
 orsum collapses a ranked list of terms into representative terms, using the
 GMT the enrichment was run against. One run holds the micronutrients of a single
 disease, so the collapsed terms are comparable over the micronutrients and the
-two diseases stay separate. The uncollapsed table stays untouched, so both views
-are available.
+two diseases stay separate.
 """
 
 import os
@@ -17,7 +16,7 @@ import geneset_coloc
 import micronutrient_coloc as mc
 
 ROOT = Path(__file__).resolve().parent.parent
-GMT_DIR = ROOT / "input" / "gprofiler_gmt"
+GMT_DIR = ROOT / "work" / "gprofiler_gmt"
 
 # The g:Profiler sources that are collapsed, and the GMT of each one.
 SOURCES = {

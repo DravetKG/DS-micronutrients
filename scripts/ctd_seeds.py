@@ -2,10 +2,15 @@
 
 Each micronutrient set is the union of its CTD genes and the genes of its
 primary pathways, cut to the HGNC protein-coding genes. The CTD genes are read
-from the workbook that ``ctd_micronutrients.ipynb`` writes, which already drops
+from the workbook of the analysis, which already drops
 the co-treatment records and applies one reference threshold per set. The pathway genes come
-from ``pathway_genes``. The keto diet has no CTD genes, so its set is only its
-primary pathway genes.
+from ``pathway_genes``.
+
+``KETO_SEEDS`` selects the analysis folder and its workbook:
+- "pathways": ``results/interventions_keto_wp``. The workbook holds the ten
+  micronutrients only, so the keto diet set is only its primary pathway genes.
+- "ctd": ``results/interventions_keto_ctd``. The workbook that
+  ``interventions_keto_ctd_1_ctd.ipynb`` writes holds the ten micronutrients and the keto diet.
 """
 
 from functools import lru_cache
@@ -16,12 +21,11 @@ import pandas as pd
 import pathway_genes
 
 ROOT = Path(__file__).resolve().parent.parent
-WORKBOOK = ROOT / "results" / "ctd" / "ctd_micronutrient_sets.xlsx"
+ANALYSIS = ROOT / "results" / {"pathways": "interventions_keto_wp",
+                               "ctd": "interventions_keto_ctd"}[pathway_genes.KETO_SEEDS]
+WORKBOOK = ANALYSIS / "ctd" / {"pathways": "ctd_micronutrient_sets.xlsx",
+                               "ctd": "ctd_intervention_sets.xlsx"}[pathway_genes.KETO_SEEDS]
 SHEET = "Genes_filtered"
-
-# Gene sets given as a plain symbol list rather than by the CTD workbook. A CSV
-# is read by its ``label`` column and a text file by its lines.
-SYMBOL_FILES = {}
 
 KEYS = {
     "vita": "Vitamin A",
@@ -58,26 +62,9 @@ def _filtered_genes(workbook=None):
     path = Path(workbook) if workbook else WORKBOOK
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} not found; run ctd_micronutrients.ipynb first"
+            f"{path} not found; run interventions_keto_wp_1_ctd.ipynb or interventions_keto_ctd_1_ctd.ipynb first"
         )
     return pd.read_excel(path, sheet_name=SHEET)
-
-
-@lru_cache(maxsize=None)
-def symbol_file_genes(key, brain_only=False):
-    """The gene symbols of one entry of ``SYMBOL_FILES``."""
-    from brain import NTPM_THRESHOLD, brain_genes
-
-    path = SYMBOL_FILES[key]
-    if path.suffix == ".csv":
-        labels = pd.read_csv(path)["label"]
-    else:
-        labels = pd.Series(path.read_text().split())
-    labels = labels.dropna().astype(str).str.strip()
-    symbols = {label for label in labels if label and " " not in label}
-    if brain_only:
-        symbols &= set(brain_genes(NTPM_THRESHOLD))
-    return tuple(sorted(symbols))
 
 
 def ctd_genes(key, workbook=None):
@@ -95,21 +82,15 @@ def primary_pathway_genes(key):
                          "GeneSymbol"])
 
 
-def genes_for(key, workbook=None, brain_only=False):
-    """``(symbols, n_references_used)``; a ``SYMBOL_FILES`` set reports ``None``.
+def genes_for(key, workbook=None):
+    """``(symbols, n_references_used)`` of one gene set.
 
     A micronutrient set is the union of its CTD and primary pathway genes, cut
     to the HGNC protein-coding genes.
     """
-    if key in SYMBOL_FILES:
-        return list(symbol_file_genes(key, brain_only)), None
-
     ctd, threshold = ctd_genes(key, workbook)
     symbols = ((ctd | primary_pathway_genes(key))
                & set(pathway_genes.hgnc_protein_coding()["symbol"]))
-    if brain_only:
-        from brain import NTPM_THRESHOLD, brain_genes
-        symbols &= set(brain_genes(NTPM_THRESHOLD))
     return sorted(symbols), threshold
 
 
@@ -118,8 +99,6 @@ def provenance_table(workbook=None, keys=None):
     pathways = pathway_genes.primary_pathway_genes()
     rows = []
     for key in keys or KEYS:
-        if key in SYMBOL_FILES:
-            continue
         ctd, _ = ctd_genes(key, workbook)
         mine = pathways[pathways["Micronutrient"].str.lower() == KEYS[key].lower()]
         accessions = mine.groupby("GeneSymbol")["Accession"].agg(
@@ -131,18 +110,17 @@ def provenance_table(workbook=None, keys=None):
     return pd.DataFrame(rows)
 
 
-def seed_table(workbook=None, brain_only=False, keys=None):
+def seed_table(workbook=None, keys=None):
     """One row per gene set: gene count by source and the CTD threshold it used."""
     rows = []
     for key in keys or LABELS:
-        symbols, threshold = genes_for(key, workbook, brain_only)
+        symbols, threshold = genes_for(key, workbook)
         row = {"key": key, "micronutrient": LABELS[key],
                "min_references_used": threshold}
-        if key not in SYMBOL_FILES:
-            ctd, _ = ctd_genes(key, workbook)
-            pathway = primary_pathway_genes(key)
-            row.update(n_ctd=len(ctd), n_pathway=len(pathway),
-                       n_ctd_and_pathway=len(ctd & pathway))
+        ctd, _ = ctd_genes(key, workbook)
+        pathway = primary_pathway_genes(key)
+        row.update(n_ctd=len(ctd), n_pathway=len(pathway),
+                   n_ctd_and_pathway=len(ctd & pathway))
         row["n_genes"] = len(symbols)
         rows.append(row)
     table = pd.DataFrame(rows)

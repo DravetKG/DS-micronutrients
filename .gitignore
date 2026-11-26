@@ -1,8 +1,4 @@
-# Input data
-input/*
-!input/README.md
-
-# Cache files that the pipeline makes
+# Downloaded input data and cache files
 work/
 
 # orsum checkout and downloads
@@ -24,3 +20,4 @@ env/
 # OS and editor
 .DS_Store
 Thumbs.db
+input/pcnet2.2/

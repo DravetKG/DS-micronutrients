@@ -3,7 +3,7 @@
 
 One figure with four panels for Dravet: gene sets, propagation and
 colocalization, enrichment and the knowledge graph. Panels 1, 2 (bottom) and 3
-read the tables in results/micronutrient_coloc. Panel 2 (top) and
+read the tables in results/interventions_keto_wp/coloc. Panel 2 (top) and
 panel 4 are schematics.
 All colours are colourblind-safe (Okabe-Ito, Tol muted, Blues).
 """
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from micronutrient_coloc_figures import GRID, INK, MUTED, SURFACE
 
-RESULTS = ROOT / "results" / "micronutrient_coloc"
+RESULTS = ROOT / "results" / "interventions_keto_wp" / "coloc"
 OUT = ROOT / "docs" / "project_overview"
 
 DRAVET = "#D55E00"

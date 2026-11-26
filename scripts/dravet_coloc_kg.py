@@ -9,8 +9,9 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-TABLES = ROOT / "results" / "micronutrient_coloc" / "tables"
+import micronutrient_coloc as mc
+
+TABLES = mc.OUT / "tables"
 
 TOP_TERMS = 5
 
@@ -341,7 +342,7 @@ def draw(graph, out_png=None, seed=0, label_min=3, with_pathways=True,
                for g in genes}
     layout = _spring_layout(graph, nutrients, seed=seed)
 
-    fig, ax = plt.subplots(figsize=(13.5, 11.0), facecolor=mcf.SURFACE)
+    fig, ax = plt.subplots(figsize=(mcf.PRINT_W, 7.6), facecolor=mcf.SURFACE)
     nx.draw_networkx_edges(graph, layout, ax=ax, width=0.6, alpha=0.5,
                            edge_color=mcf.GRID)
 
@@ -357,12 +358,12 @@ def draw(graph, out_png=None, seed=0, label_min=3, with_pathways=True,
                 if len(sets_of[g]) >= label_min or graph.nodes[g]["is_seed"]]
     if labelled:
         mcf._label_points(ax, {g: np.asarray(layout[g]) for g in labelled},
-                          fontsize=6.5, step=radius * 2.6)
+                          fontsize=7, step=radius * 3.6)
 
     _draw_legend(ax, nutrients, colour_of, bool(pathways), mcf, Line2D,
                  graph.graph["disease"])
     ax.set_title(title or f"{graph.graph['disease']} micronutrient colocalization",
-                 loc="left", fontsize=12, color=mcf.INK)
+                 loc="left", fontsize=9.5, color=mcf.INK)
     ax.set_aspect("equal")
     ax.axis("off")
     ax.margins(0.10)
@@ -417,7 +418,7 @@ def draw_shared_genes(graph, out_png=None, top=30, min_nutrients=2,
     order = sorted(colour_of, key=lambda n: -graph.nodes[n]["n_genes"])
     table = table.iloc[::-1]
 
-    fig, ax = plt.subplots(figsize=(8.4, 0.26 * len(table) + 1.6),
+    fig, ax = plt.subplots(figsize=(mcf.PRINT_W, 0.2 * len(table) + 1.4),
                            facecolor=mcf.SURFACE)
     left = pd.Series(0.0, index=table.index)
     for nutrient in order:
@@ -432,10 +433,10 @@ def draw_shared_genes(graph, out_png=None, top=30, min_nutrients=2,
     ax.set_yticklabels(table["gene"], fontsize=7.5)
     for tick, seed in zip(ax.get_yticklabels(), table["is_disease_seed"]):
         tick.set_color(DISEASE_SEED_COLOR if seed else mcf.MUTED)
-    ax.set_xlabel("micronutrient gene sets reaching the gene", fontsize=8.5,
+    ax.set_xlabel("micronutrient gene sets reaching the gene", fontsize=8,
                   color=mcf.MUTED)
     ax.set_xticks(range(0, int(table["n_micronutrients"].max()) + 1))
-    ax.tick_params(length=0, labelsize=8, colors=mcf.MUTED)
+    ax.tick_params(length=0, labelsize=7.5, colors=mcf.MUTED)
     ax.set_ylim(-0.7, len(table) - 0.3)
     for side in ax.spines.values():
         side.set_visible(False)
@@ -446,10 +447,10 @@ def draw_shared_genes(graph, out_png=None, top=30, min_nutrients=2,
     handles.append(Line2D([], [], marker="s", linestyle="", markersize=0,
                           color=DISEASE_SEED_COLOR,
                           label=f"red name: {graph.graph['disease']} seed"))
-    ax.legend(handles=handles, frameon=False, fontsize=8, loc="upper left",
+    ax.legend(handles=handles, frameon=False, fontsize=7.5, loc="upper left",
               bbox_to_anchor=(1.02, 1.0), labelcolor=mcf.MUTED)
     ax.set_title(title or f"{graph.graph['disease']}: the most shared colocalized "
-                          "genes", loc="left", fontsize=10.5, color=mcf.INK,
+                          "genes", loc="left", fontsize=9.5, color=mcf.INK,
                  pad=10)
     fig.tight_layout()
     if out_png:
@@ -547,13 +548,13 @@ def _draw_nutrients(ax, nutrients, graph, layout, colour_of, radius, mcf):
                                edgecolor=SEED_RING_COLOR, linewidth=1.2,
                                zorder=10))
         ax.text(x, y - side * 0.85, nutrient.split(" (")[0],
-                fontsize=9.5, fontweight="bold", color=colour_of[nutrient],
+                fontsize=8, fontweight="bold", color=colour_of[nutrient],
                 ha="center", va="top", zorder=11,
                 bbox=dict(boxstyle="round,pad=0.25", facecolor=mcf.SURFACE,
                           edgecolor="none", alpha=0.85))
 
 
-def _draw_pathway_boxes(ax, pathways, graph, layout, mcf, step=0.20):
+def _draw_pathway_boxes(ax, pathways, graph, layout, mcf, step=0.30):
     """Draw every enriched term as a rectangle, pushed apart and joined by a leader."""
     import numpy as np
 
@@ -575,7 +576,7 @@ def _draw_pathway_boxes(ax, pathways, graph, layout, mcf, step=0.20):
 
     for term, point, box in zip(pathways, points, boxes):
         ax.annotate(mcf._wrap_label(graph.nodes[term]["label"], 20), point,
-                    xytext=box, fontsize=6.0, color=mcf.INK, ha="center",
+                    xytext=box, fontsize=7, color=mcf.INK, ha="center",
                     va="center", zorder=9,
                     bbox=dict(boxstyle="square,pad=0.42",
                               facecolor=mcf.SURFACE, edgecolor=mcf.MUTED,
@@ -586,7 +587,7 @@ def _draw_pathway_boxes(ax, pathways, graph, layout, mcf, step=0.20):
 
 def _draw_legend(ax, nutrients, colour_of, with_pathways, mcf, Line2D, disease):
     """One handle per micronutrient, plus the node kinds."""
-    handles = [Line2D([], [], marker="s", linestyle="", markersize=8,
+    handles = [Line2D([], [], marker="s", linestyle="", markersize=6,
                       color=colour_of[n], label=n.split(" (")[0])
                for n in nutrients]
     handles += [
@@ -602,8 +603,8 @@ def _draw_legend(ax, nutrients, colour_of, with_pathways, mcf, Line2D, disease):
         handles.append(Line2D([], [], marker="s", linestyle="", markersize=8,
                               color=mcf.SURFACE, markeredgecolor=mcf.MUTED,
                               label="enriched term"))
-    ax.legend(handles=handles, frameon=False, fontsize=8, loc="lower center",
-              ncol=5, bbox_to_anchor=(0.5, -0.06), labelcolor=mcf.MUTED)
+    ax.legend(handles=handles, frameon=False, fontsize=7.5, loc="upper center",
+              ncol=4, bbox_to_anchor=(0.5, 0.0), labelcolor=mcf.MUTED)
 
 
 def _spring_layout(graph, nutrients, seed=0):

@@ -17,6 +17,9 @@ YELLOW, MAGENTA = "#eda100", "#e87ba4"
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#d9d8d4"
 SURFACE = "#fcfcfb"
 
+# Figure width in inches: the A4 text width, 17 cm. No text is below 7 pt.
+PRINT_W = 6.7
+
 def gene_heatmap(matrix, out_png=None, max_genes=60, title=None):
     """Genes x micronutrient grid of the combined z of the colocalized genes.
 
@@ -27,24 +30,23 @@ def gene_heatmap(matrix, out_png=None, max_genes=60, title=None):
         return None
     matrix = matrix.head(max_genes)
 
-    fig, ax = plt.subplots(figsize=(1.15 * len(matrix.columns) + 3.4,
-                                    0.21 * len(matrix) + 2.4),
+    fig, ax = plt.subplots(figsize=(PRINT_W, 0.13 * len(matrix) + 1.9),
                            facecolor=SURFACE)
     image = ax.imshow(matrix.values, cmap="YlGnBu", aspect="auto")
     ax.set_xticks(range(len(matrix.columns)))
-    ax.set_xticklabels(matrix.columns, rotation=30, ha="right", fontsize=8.5,
+    ax.set_xticklabels(matrix.columns, rotation=45, ha="right", fontsize=8,
                        color=MUTED)
     ax.set_yticks(range(len(matrix)))
-    ax.set_yticklabels(matrix.index, fontsize=6.5, color=MUTED)
+    ax.set_yticklabels(matrix.index, fontsize=7, color=MUTED)
     ax.tick_params(length=0)
     for side in ax.spines.values():
         side.set_visible(False)
     ax.set_title(title or "Colocalized genes",
-                 loc="left", fontsize=10.5, color=INK, pad=10)
+                 loc="left", fontsize=9.5, color=INK, pad=10)
 
-    bar = fig.colorbar(image, ax=ax, fraction=0.03, pad=0.03)
+    bar = fig.colorbar(image, ax=ax, fraction=0.04, pad=0.03)
     bar.set_label("combined z", fontsize=8, color=MUTED)
-    bar.ax.tick_params(labelsize=7.5, colors=MUTED, length=2)
+    bar.ax.tick_params(labelsize=7, colors=MUTED, length=2)
     bar.outline.set_visible(False)
     fig.tight_layout()
     if out_png:
@@ -79,10 +81,10 @@ def annotation_table(annotations, labels, out_tsv=None):
 
 def _dot_area(hits, size_max):
     """Dot area of a term, on a square root scale of the gene count."""
-    return 22 + 300 * np.sqrt(np.asarray(hits, dtype=float) / size_max)
+    return 10 + 130 * np.sqrt(np.asarray(hits, dtype=float) / size_max)
 
 
-def _shorten(name, width=46):
+def _shorten(name, width=40):
     """Cut a term name to ``width`` characters at a word boundary."""
     if len(name) <= width:
         return name
@@ -120,16 +122,15 @@ def enrichment_dotplot(table, top_terms=8, out_png=None, title=None):
     size_max = float(hits.max()) or 1.0
     size = _dot_area(hits, size_max)
 
-    fig, ax = plt.subplots(figsize=(0.62 * len(nutrients) + 5.2,
-                                    0.30 * len(terms) + 1.9),
+    fig, ax = plt.subplots(figsize=(PRINT_W, 0.17 * len(terms) + 1.9),
                            facecolor=SURFACE)
     dots = ax.scatter(x, y, c=colour, s=size, cmap="viridis",
                       edgecolors=SURFACE, linewidths=0.6)
     ax.set_xticks(range(len(nutrients)))
     ax.set_xticklabels([_wrap_label(n) for n in nutrients], rotation=45,
-                       ha="right", va="top", fontsize=8, color=INK)
+                       ha="right", va="top", fontsize=7.5, color=INK)
     ax.set_yticks(range(len(terms)))
-    ax.set_yticklabels([_shorten(t) for t in terms], fontsize=8, color=INK)
+    ax.set_yticklabels([_shorten(t) for t in terms], fontsize=7, color=INK)
     ax.set_ylim(len(terms) - 0.5, -0.5)
     ax.set_xlim(-0.5, len(nutrients) - 0.5)
     ax.set_axisbelow(True)
@@ -140,21 +141,21 @@ def enrichment_dotplot(table, top_terms=8, out_png=None, title=None):
     for side in ax.spines.values():
         side.set_visible(False)
     ax.set_title(title or "Enriched terms of the significant pairs",
-                 loc="left", fontsize=10.5, color=INK, pad=10)
+                 loc="left", fontsize=9.5, color=INK, pad=10)
 
-    bar = fig.colorbar(dots, ax=ax, fraction=0.03, pad=0.02)
-    bar.set_label("-log10 p", fontsize=8, color=MUTED)
-    bar.ax.tick_params(labelsize=7.5, colors=MUTED, length=2)
+    bar = fig.colorbar(dots, ax=ax, fraction=0.04, pad=0.02)
+    bar.set_label("-log10 p", fontsize=7.5, color=MUTED)
+    bar.ax.tick_params(labelsize=7, colors=MUTED, length=2)
     bar.outline.set_visible(False)
 
     counts = sorted({int(v) for v in np.percentile(hits, [5, 50, 95])})
     ax.legend(handles=[Line2D([], [], marker="o", linestyle="", color=MUTED,
                               markersize=np.sqrt(_dot_area(c, size_max)),
                               label=f"{c} genes") for c in counts],
-              frameon=False, fontsize=8, loc="upper left",
-              bbox_to_anchor=(1.02, 1.0), labelcolor=MUTED,
-              borderpad=0.8, labelspacing=1.4, handletextpad=1.0,
-              title="genes in term", title_fontsize=8)
+              frameon=False, fontsize=7, loc="upper left",
+              bbox_to_anchor=(1.12, 1.0), labelcolor=MUTED,
+              borderpad=0.6, labelspacing=1.0, handletextpad=0.8,
+              title="genes in term", title_fontsize=7)
     fig.tight_layout()
     if out_png:
         for path in (Path(out_png), Path(out_png).with_suffix(".pdf")):
@@ -165,7 +166,7 @@ def enrichment_dotplot(table, top_terms=8, out_png=None, title=None):
 SET_COLORS = [BLUE, ORANGE, AQUA, MAGENTA, YELLOW, "#7b5ad1", "#00a3b5"]
 
 
-def _label_points(ax, positions, fontsize=6.5, step=0.16, rounds=60):
+def _label_points(ax, positions, fontsize=7, step=0.16, rounds=60):
     """Write one label per point, pushed apart so the labels do not overlap."""
     genes = list(positions)
     points = np.array([positions[g] for g in genes], dtype=float)
@@ -201,7 +202,7 @@ def pair_dotplot(pair_stats, out_png=None, q_thresh=0.05,
     heights = [pair_stats["disease"].eq(d).sum() for d in diseases]
     fig, axes = plt.subplots(
         len(diseases), 1, sharex=True, squeeze=False,
-        figsize=(8.6, 0.34 * sum(heights) + 1.6 * len(diseases)),
+        figsize=(PRINT_W, 0.26 * sum(heights) + 1.3 * len(diseases)),
         gridspec_kw={"height_ratios": heights}, facecolor=SURFACE)
     axes = axes[:, 0]
 
@@ -216,7 +217,7 @@ def pair_dotplot(pair_stats, out_png=None, q_thresh=0.05,
         y = np.arange(len(rows))[::-1]
         z = rows["z_mean_z"].astype(float).values
         sig = rows["significant"].astype(bool).values
-        area = 40 + 260 * (rows["coloc_size"].astype(float).values / size_max)
+        area = 20 + 160 * (rows["coloc_size"].astype(float).values / size_max)
 
         ax.hlines(y, 0, z, color=GRID, linewidth=1.4, zorder=1)
         ax.scatter(z[sig], y[sig], s=area[sig], color=BLUE,
@@ -228,23 +229,23 @@ def pair_dotplot(pair_stats, out_png=None, q_thresh=0.05,
         ax.set_yticklabels([f"{n}  ({s} seeds)" for n, s in
                             zip(rows["micronutrient"],
                                 rows["n_micronutrient_seeds"])],
-                           fontsize=8.5, color=MUTED)
+                           fontsize=8, color=MUTED)
         ax.set_ylim(-0.7, len(rows) - 0.3)
         ax.set_xlim(left, right)
         ax.grid(True, axis="x", color=GRID, linewidth=0.5, alpha=0.7)
         ax.set_axisbelow(True)
-        ax.tick_params(length=0, labelsize=8, colors=MUTED)
+        ax.tick_params(length=0, labelsize=7.5, colors=MUTED)
         for side in ax.spines.values():
             side.set_visible(False)
-        ax.set_title(disease, loc="left", fontsize=9.5, color=INK, pad=6)
+        ax.set_title(disease, loc="left", fontsize=9, color=INK, pad=6)
 
-    axes[-1].set_xlabel("network colocalization z-score (vs. permuted gene labels)", fontsize=9, color=MUTED)
-    fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=INK)
+    axes[-1].set_xlabel("network colocalization z-score (vs. permuted gene labels)", fontsize=8, color=MUTED)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=10, color=INK)
 
     counts = sorted({int(v) for v in np.percentile(
         pair_stats["coloc_size"].astype(float), [10, 50, 90])})
     size_handles = [Line2D([], [], marker="o", linestyle="", color=BLUE,
-                           markersize=np.sqrt(40 + 260 * (c / size_max)),
+                           markersize=np.sqrt(20 + 160 * (c / size_max)),
                            label=f"{c} genes") for c in counts]
     fill_handles = [Line2D([], [], marker="o", linestyle="", color=BLUE,
                            markersize=7, label=f"BH q < {q_thresh}"),
@@ -252,13 +253,13 @@ def pair_dotplot(pair_stats, out_png=None, q_thresh=0.05,
                            markeredgecolor=MUTED, markersize=7,
                            label="not significant")]
     size_legend = axes[0].legend(handles=size_handles, frameon=False,
-                                 fontsize=8, loc="upper left",
+                                 fontsize=7.5, loc="upper left",
                                  bbox_to_anchor=(1.02, 1.0), labelcolor=MUTED,
-                                 title="module size", title_fontsize=8,
-                                 labelspacing=1.5, borderpad=0.8,
-                                 handletextpad=1.4)
+                                 title="module size", title_fontsize=7.5,
+                                 labelspacing=1.2, borderpad=0.6,
+                                 handletextpad=1.0)
     axes[0].add_artist(size_legend)
-    axes[-1].legend(handles=fill_handles, frameon=False, fontsize=8,
+    axes[-1].legend(handles=fill_handles, frameon=False, fontsize=7.5,
                     loc="lower left", bbox_to_anchor=(1.02, 0.0),
                     labelcolor=MUTED)
     fig.tight_layout(rect=(0, 0, 1, 0.97))

@@ -1,0 +1,57 @@
+gene	set	Reactome	WikiPathways	CTD	ctd_chemicals	ctd_references	hgnc_name	hgnc_gene_group
+AACS	both	True	False	False			acetoacetyl-CoA synthetase	Acyl-CoA synthetase family
+ACAT1	both	True	False	False			acetyl-CoA acetyltransferase 1	Acetyl-CoA acetyltransferases
+ACSS3	both	True	False	False			acyl-CoA synthetase short chain family member 3	Acyl-CoA synthetase family|MicroRNA protein coding host genes
+BDH1	both	True	False	False			3-hydroxybutyrate dehydrogenase 1	Short chain dehydrogenase/reductase superfamily
+BDH2	both	True	False	False			3-hydroxybutyrate dehydrogenase 2	Short chain dehydrogenase/reductase superfamily
+CAT	both	False	True	True	Acetone	1.0	catalase	Catalase family
+HCAR2	both	False	True	True	3-Hydroxybutyric Acid	2.0	hydroxycarboxylic acid receptor 2	Hydroxycarboxylic acid receptors
+HMGCL	both	True	False	False			3-hydroxy-3-methylglutaryl-CoA lyase	3-hydroxy-3-methylglutarate-CoA lyase family
+HMGCLL1	both	True	False	False			3-hydroxy-3-methylglutaryl-CoA lyase like 1	3-hydroxy-3-methylglutarate-CoA lyase family
+HMGCS2	both	True	False	True	3-Hydroxybutyric Acid	1.0	3-hydroxy-3-methylglutaryl-CoA synthase 2	3-hydroxy-3-methylglutaryl-CoA synthase family
+OXCT1	both	True	False	False			3-oxoacid CoA-transferase 1	
+OXCT2	both	True	False	False			3-oxoacid CoA-transferase 2	
+UCP2	both	False	True	True	3-Hydroxybutyric Acid	1.0	uncoupling protein 2	Solute carrier family 25
+ABCC8	wp only	False	True	False			ATP binding cassette subfamily C member 8	ATP binding cassette subfamily C|ATP-sensitive potassium channel subunits
+AKT3	wp only	False	True	False			AKT serine/threonine kinase 3	Pleckstrin homology domain containing|AKT kinase family
+ERBB4	wp only	False	True	False			erb-b2 receptor tyrosine kinase 4	Erb-b2 receptor tyrosine kinases|MicroRNA protein coding host genes
+GAD1	wp only	False	True	False			glutamate decarboxylase 1	Decarboxylases
+GLUD1	wp only	False	True	False			glutamate dehydrogenase 1	Glutamate dehydrogenase family
+HDAC1	wp only	False	True	False			histone deacetylase 1	Histone deacetylases, class I|EMSY complex|NuRD complex subunits|SIN3 histone deacetylase complex subunits|CoREST complex subunits|MiDAC complex subunits|MIER complex subunits|RERE complex subunits
+HDAC2	wp only	False	True	False			histone deacetylase 2	Histone deacetylases, class I|EMSY complex|NuRD complex subunits|SIN3 histone deacetylase complex subunits|CoREST complex subunits|MiDAC complex subunits|MIER complex subunits|RERE complex subunits
+HDAC3	wp only	False	True	False			histone deacetylase 3	Histone deacetylases, class I|NCoR/SMRT transcriptional repression complex subunits
+HDAC8	wp only	False	True	False			histone deacetylase 8	Histone deacetylases, class I
+HMGCS1	wp only	False	True	False			3-hydroxy-3-methylglutaryl-CoA synthase 1	3-hydroxy-3-methylglutaryl-CoA synthase family
+KCNA1	wp only	False	True	False			potassium voltage-gated channel subfamily A member 1	Potassium voltage-gated channels|BTB domain containing
+KCNJ11	wp only	False	True	False			potassium inwardly rectifying channel subfamily J member 11	Potassium inwardly rectifying channel subfamily J|ATP-sensitive potassium channel subunits
+LDHA	wp only	False	True	False			lactate dehydrogenase A	L-lactate dehydrogenase family
+NFE2L2	wp only	False	True	False			NFE2 like bZIP transcription factor 2	MicroRNA protein coding host genes|NFE2 family bZIP transcription factors
+NLRP3	wp only	False	True	False			NLR family pyrin domain containing 3	NLR family|Pyrin domain containing
+NRG1	wp only	False	True	False			neuregulin 1	I-set domain containing|Neuregulins
+PPARG	wp only	False	True	False			peroxisome proliferator activated receptor gamma	Peroxisome proliferator activated receptors
+PPID	wp only	False	True	False			peptidylprolyl isomerase D	Tetratricopeptide repeat domain containing|Cyclophilin peptidylprolyl isomerases
+RPS6	wp only	False	True	False			ribosomal protein S6	S ribosomal proteins
+SIRT4	wp only	False	True	False			sirtuin 4	Sirtuins
+SLC25A14	wp only	False	True	False			solute carrier family 25 member 14	Solute carrier family 25
+SLC25A27	wp only	False	True	False			solute carrier family 25 member 27	Solute carrier family 25
+SLC2A1	wp only	False	True	False			solute carrier family 2 member 1	Solute carrier family 2
+TXNIP	wp only	False	True	False			thioredoxin interacting protein	Alpha arrestins
+ATG5	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	autophagy related 5	Autophagy related|Atypical E3 ubiquitin ligases
+BECN1	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	beclin 1	Autophagy related|PIK3C3 complex subunits|MicroRNA protein coding host genes|Beclin family
+CASP3	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	caspase 3	Caspases|Small nucleolar RNA protein coding host genes
+CASP9	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	caspase 9	Caspases|Protein phosphatase 1 regulatory subunits|Caspase recruitment domain containing|Apoptosome
+CCL2	ctd only	False	False	True	acetoacetic acid	1.0	C-C motif chemokine ligand 2	Chemokine ligands
+CCND1	ctd only	False	False	True	Acetone	1.0	cyclin D1	Cyclins
+CXCL8	ctd only	False	False	True	acetoacetic acid	1.0	C-X-C motif chemokine ligand 8	Chemokine ligands|Interleukins
+CYP2C9	ctd only	False	False	True	Acetone	1.0	cytochrome P450 family 2 subfamily C member 9	Cytochrome P450 family 2
+CYP2E1	ctd only	False	False	True	Acetone	1.0	cytochrome P450 family 2 subfamily E member 1	Cytochrome P450 family 2
+ERCC6	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	ERCC excision repair 6, chromatin remodeling factor	SNF2 related family|ERCC excision repair associated|B-WICH chromatin-remodelling complex subunits
+FGFR2	ctd only	False	False	True	Acetone	1.0	fibroblast growth factor receptor 2	CD molecules|I-set domain containing|Fibroblast growth factor receptor family
+FN1	ctd only	False	False	True	Acetone	1.0	fibronectin 1	Receptor ligands|Fibronectin type III domain containing
+IL6	ctd only	False	False	True	acetoacetic acid	1.0	interleukin 6	Interleukins|Interleukin 6 type cytokine family
+ITGA5	ctd only	False	False	True	Acetone	1.0	integrin subunit alpha 5	CD molecules|Integrin alpha subunits
+PPARA	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	peroxisome proliferator activated receptor alpha	Peroxisome proliferator activated receptors
+SIRT1	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	sirtuin 1	Sirtuins|eNoSC complex
+SLC13A5	ctd only	False	False	True	3-Hydroxybutyric Acid|acetoacetic acid	1.0	solute carrier family 13 member 5	Solute carrier family 13
+SNCA	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	synuclein alpha	Synuclein family
+TP53	ctd only	False	False	True	3-Hydroxybutyric Acid	1.0	tumor protein p53	p53 transcription factor family

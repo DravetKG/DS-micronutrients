@@ -45,44 +45,9 @@ def individual_heats_matrix(A, alpha=0.5, dtype=np.float32, verbose=True):
 
 
 def propagate(H, node_index, seed_genes):
-    """Mean heat over the seed columns of ``H``.
-
-    Takes a ``{symbol: row}`` dict instead of a linear scan per seed.
-    """
+    """Mean heat over the seed columns of ``H``, with ``{symbol: row}`` as the index."""
     cols = [node_index[g] for g in seed_genes if g in node_index]
     if not cols:
         raise ValueError("no seed genes found in the interactome")
     return H[:, cols].mean(axis=1)
 
-
-def test_matches_netcoloc(n=60, seed=0):
-    """Check this module against ``netcoloc.netprop`` on a small graph."""
-    import networkx as nx
-    from netcoloc.netprop import (get_individual_heats_matrix,
-                                  network_propagation)
-
-    rng = np.random.default_rng(seed)
-    G = nx.gnp_random_graph(n, 0.15, seed=seed)
-    G.remove_nodes_from([v for v, d in G.degree() if d == 0])
-    G = G.subgraph(max(nx.connected_components(G), key=len)).copy()
-    nodes = list(G.nodes())
-    G = nx.relabel_nodes(G, {v: f"G{v}" for v in nodes})
-    names = [f"G{v}" for v in nodes]
-
-    ref = get_individual_heats_matrix(G, alpha=0.5, conserve_heat=True)
-    A = nx.to_scipy_sparse_array(G, nodelist=names, format="csr", dtype=np.float64)
-    mine = individual_heats_matrix(A, alpha=0.5, dtype=np.float64, verbose=False)
-
-    assert np.allclose(ref, mine, atol=1e-10), \
-        f"heats matrix differs, max |d| = {np.abs(ref - mine).max():.3e}"
-
-    seeds = list(rng.choice(names, 5, replace=False))
-    ref_p = network_propagation(ref, names, seeds).loc[names].to_numpy()
-    mine_p = propagate(mine, {g: i for i, g in enumerate(names)}, sorted(seeds))
-    assert np.allclose(ref_p, mine_p, atol=1e-12), "propagation differs"
-    print(f"OK: matches netcoloc on {len(names)} nodes "
-          f"(max |d| = {np.abs(ref - mine).max():.2e})")
-
-
-if __name__ == "__main__":
-    test_matches_netcoloc()

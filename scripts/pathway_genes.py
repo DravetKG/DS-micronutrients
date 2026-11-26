@@ -8,6 +8,7 @@ mapped to its HGNC symbol and kept only when HGNC gives it as a protein-coding
 gene.
 """
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,13 +17,21 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "input"
+WORK = ROOT / "work"
+
+# The source of the keto diet set, set by the environment variable KETO_SEEDS.
+# "pathways": the Reactome and WikiPathways keto diet pathways.
+# "ctd": the CTD ketone body genes and the Reactome pathway only.
+KETO_SEEDS = os.environ.get("KETO_SEEDS", "pathways")
+KETO_SELECTION = {"pathways": "keto_diet_pathways.xlsx",
+                  "ctd": "keto_ctd_pathways.xlsx"}[KETO_SEEDS]
 SELECTIONS = [DATA / "micronutrients" / "micronutrients_pathways.xlsx",
-              DATA / "keto_diet" / "keto_diet_pathways.xlsx"]
+              DATA / "keto_diet" / KETO_SELECTION]
 SHEET = "PRIMARY pathways"
-REACTOME_GMT = DATA / "gprofiler_gmt" / "hsapiens.REAC.name.gmt"
-WIKIPATHWAYS_GMT = DATA / "wikipathways" / "wikipathways_Homo_sapiens.gmt"
-KEGG_DIR = ROOT / "work" / "kegg"
-HGNC = DATA / "hgnc" / "hgnc_complete_set.txt"
+REACTOME_GMT = WORK / "gprofiler_gmt" / "hsapiens.REAC.name.gmt"
+WIKIPATHWAYS_GMT = WORK / "wikipathways" / "wikipathways_Homo_sapiens.gmt"
+KEGG_DIR = WORK / "kegg"
+HGNC = WORK / "hgnc" / "hgnc_complete_set.txt"
 
 KEGG_URL = "https://rest.kegg.jp/link/hsa/{}"
 
