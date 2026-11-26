@@ -5,8 +5,6 @@
 This repository is a hub for code, tutorials, updates and other resources of
 the ERDERA knowledge graph project on Dravet syndrome and micronutrients.
 
-![Project overview](docs/project_overview.png)
-
 ### About this project
 
 The European Research Alliance on Rare Diseases [ERDERA](https://erdera.org/)
